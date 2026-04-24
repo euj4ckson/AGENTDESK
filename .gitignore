@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+TestResults/
+logs/
+artifacts/
+testbuild.log
+config/.env
+config/agentsettings.local.json
+*.user
+*.suo
+*.cache

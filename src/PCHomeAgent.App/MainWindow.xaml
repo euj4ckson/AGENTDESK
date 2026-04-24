@@ -1,0 +1,616 @@
+<Window x:Class="PCHomeAgent.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="PC Home Agent"
+        Height="960"
+        Width="1460"
+        MinHeight="820"
+        MinWidth="1240">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Margin="0,0,0,18" CornerRadius="24" Padding="24">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#FF103F44" Offset="0" />
+                        <GradientStop Color="#FF0D6E6E" Offset="0.55" />
+                        <GradientStop Color="#FF6CA88F" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2.8*" />
+                        <ColumnDefinition Width="1.2*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel>
+                        <TextBlock Text="PC Home Agent" FontSize="38" FontWeight="Bold" Foreground="White" />
+                        <TextBlock Text="Central de automacao local para iniciar apps, comandar a casa, ouvir voz, detectar palmas e administrar tudo sem editar JSON."
+                                   Margin="0,12,0,0"
+                                   FontSize="16"
+                                   Foreground="#FFF0F7F3"
+                                   TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding InterfaceSummary}"
+                                   Margin="0,10,0,0"
+                                   FontSize="14"
+                                   Foreground="#FFD3E7DE"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                        <TextBlock Text="{Binding AgentStatus}" FontSize="28" FontWeight="Bold" HorizontalAlignment="Right" Foreground="White" />
+                        <TextBlock Text="{Binding LastCommandResult}"
+                                   Margin="0,8,0,0"
+                                   Width="360"
+                                   TextAlignment="Right"
+                                   TextWrapping="Wrap"
+                                   Foreground="#FFF0F7F3" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="1" Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="Microfone" FontSize="13" Foreground="{StaticResource MutedBrush}" />
+                        <TextBlock Text="{Binding MicrophoneStatus}" FontSize="18" FontWeight="Bold" Margin="0,6,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource CardStyle}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="Voz" FontSize="13" Foreground="{StaticResource MutedBrush}" />
+                        <TextBlock Text="{Binding VoiceStatus}" FontSize="18" FontWeight="Bold" Margin="0,6,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource CardStyle}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="Home Assistant" FontSize="13" Foreground="{StaticResource MutedBrush}" />
+                        <TextBlock Text="{Binding HomeAssistantStatus}" FontSize="18" FontWeight="Bold" Margin="0,6,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="3" Style="{StaticResource CardStyle}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="MQTT" FontSize="13" Foreground="{StaticResource MutedBrush}" />
+                        <TextBlock Text="{Binding MqttStatus}" FontSize="18" FontWeight="Bold" Margin="0,6,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="4" Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Autostart" FontSize="13" Foreground="{StaticResource MutedBrush}" />
+                        <TextBlock Text="{Binding AutostartStatus}" FontSize="18" FontWeight="Bold" Margin="0,6,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <TabControl Grid.Row="2">
+                <TabItem Header="Painel">
+                    <Grid Margin="0,18,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Grid Margin="0,0,0,18">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.2*" />
+                                <ColumnDefinition Width="1*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,16,0">
+                                <StackPanel>
+                                    <TextBlock Text="Controle Geral" FontSize="24" FontWeight="Bold" />
+                                    <TextBlock Text="Ative o agente, ajuste o autostart e salve as alteracoes feitas na interface."
+                                               Margin="0,8,0,14"
+                                               Foreground="{StaticResource MutedBrush}"
+                                               TextWrapping="Wrap" />
+                                    <WrapPanel Margin="0,0,0,10">
+                                        <CheckBox Content="Agente ativo" IsChecked="{Binding AgentEnabled}" />
+                                        <CheckBox Content="Iniciar com o Windows" IsChecked="{Binding StartWithWindows}" />
+                                    </WrapPanel>
+                                    <TextBlock Text="Metodo de autostart" FontWeight="SemiBold" />
+                                    <ComboBox ItemsSource="{Binding AvailableAutostartMethods}"
+                                              SelectedItem="{Binding PreferredAutostartMethod}" />
+                                    <WrapPanel Margin="0,4,0,0">
+                                        <Button Content="Salvar tudo" Command="{Binding ApplySettingsCommand}" />
+                                        <Button Content="Recarregar" Command="{Binding ReloadCommand}" />
+                                        <Button Content="Executar apps agora" Command="{Binding RunStartupAppsCommand}" />
+                                        <Button Content="Abrir pasta de logs" Command="{Binding OpenLogsFolderCommand}" />
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="Resumo" FontSize="24" FontWeight="Bold" />
+                                    <TextBlock Text="Tudo o que voce editar nas abas abaixo sera persistido ao salvar, sem precisar abrir o arquivo de configuracao."
+                                               Margin="0,8,0,14"
+                                               Foreground="{StaticResource MutedBrush}"
+                                               TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding VoiceStatus}" FontSize="16" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding HomeAssistantStatus}" Margin="0,8,0,0" FontSize="16" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding MqttStatus}" Margin="0,8,0,0" FontSize="16" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding AutostartStatus}" Margin="0,8,0,0" FontSize="16" FontWeight="SemiBold" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.6*" />
+                                <ColumnDefinition Width="1*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,16,0">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Text="Logs Recentes" FontSize="22" FontWeight="Bold" />
+                                    <ListBox Grid.Row="1" ItemsSource="{Binding RecentLogs}" />
+                                </Grid>
+                            </Border>
+
+                            <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Text="Validacao" FontSize="22" FontWeight="Bold" />
+                                    <ListBox Grid.Row="1" ItemsSource="{Binding ValidationIssues}" />
+                                    <Button Grid.Row="2" Content="Atualizar logs" Command="{Binding RefreshLogsCommand}" />
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="Inicializacao">
+                    <Grid Margin="0,18,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="0.95*" />
+                            <ColumnDefinition Width="1.45*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,16,0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Text="Itens de Inicializacao" FontSize="24" FontWeight="Bold" />
+                                <TextBlock Grid.Row="1"
+                                           Margin="0,8,0,14"
+                                           Text="Adicione executaveis, sites, buscas Google ou YouTube Music sem editar JSON."
+                                           Foreground="{StaticResource MutedBrush}"
+                                           TextWrapping="Wrap" />
+                                <ListBox Grid.Row="2"
+                                         ItemsSource="{Binding StartupApps}"
+                                         SelectedItem="{Binding SelectedStartupApp}">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" />
+                                                <TextBlock Text="{Binding Summary}"
+                                                           FontSize="12"
+                                                           Foreground="{StaticResource MutedBrush}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                                <WrapPanel Grid.Row="3">
+                                    <Button Content="Escolher executavel" Command="{Binding AddStartupAppCommand}" />
+                                    <Button Content="Novo em branco" Command="{Binding AddBlankStartupAppCommand}" />
+                                    <Button Content="Abrir site" Command="{Binding AddStartupUrlCommand}" />
+                                    <Button Content="Busca Google" Command="{Binding AddStartupGoogleSearchCommand}" />
+                                    <Button Content="YouTube Music" Command="{Binding AddStartupYouTubeMusicCommand}" />
+                                    <Button Content="Chrome" Command="{Binding AddChromeStartupAppCommand}" />
+                                    <Button Content="Discord" Command="{Binding AddDiscordStartupAppCommand}" />
+                                    <Button Content="Spotify" Command="{Binding AddSpotifyStartupAppCommand}" />
+                                    <Button Content="Duplicar" Command="{Binding DuplicateSelectedStartupAppCommand}" />
+                                    <Button Content="Remover" Command="{Binding RemoveSelectedStartupAppCommand}" />
+                                    <Button Content="Executar agora" Command="{Binding RunStartupAppsCommand}" />
+                                </WrapPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                            <Grid IsEnabled="{Binding HasSelectedStartupApp}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Text="Detalhes do Item" FontSize="24" FontWeight="Bold" />
+                                <TextBlock Grid.Row="1" Text="Nome" FontWeight="SemiBold" />
+                                <TextBox Grid.Row="1" Margin="0,28,0,14" Text="{Binding SelectedStartupApp.Name, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Grid.Row="2" Text="Tipo" FontWeight="SemiBold" />
+                                <ComboBox Grid.Row="2"
+                                          Margin="0,28,0,14"
+                                          ItemsSource="{Binding AvailableStartupActionTypes}"
+                                          SelectedItem="{Binding SelectedStartupApp.Type}" />
+                                <StackPanel Grid.Row="3">
+                                    <StackPanel Visibility="{Binding SelectedStartupApp.IsOpenAppAction, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <TextBlock Text="Caminho do executavel" FontWeight="SemiBold" />
+                                        <Grid Margin="0,8,0,14">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBox Text="{Binding SelectedStartupApp.Path, UpdateSourceTrigger=PropertyChanged}" />
+                                            <Button Grid.Column="1" Margin="10,0,0,0" Content="Buscar" Command="{Binding BrowseStartupAppPathCommand}" />
+                                        </Grid>
+                                        <TextBlock Text="Argumentos" FontWeight="SemiBold" />
+                                        <TextBox Text="{Binding SelectedStartupApp.Arguments, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+
+                                    <StackPanel Visibility="{Binding SelectedStartupApp.IsOpenUrlAction, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <TextBlock Text="URL do site ou busca" FontWeight="SemiBold" />
+                                        <TextBox Margin="0,8,0,0" Text="{Binding SelectedStartupApp.Url, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+
+                                    <StackPanel Visibility="{Binding SelectedStartupApp.IsYouTubeMusicAction, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <TextBlock Text="Busca no YouTube Music" FontWeight="SemiBold" />
+                                        <TextBox Margin="0,8,0,14" Text="{Binding SelectedStartupApp.SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                                        <TextBlock Text="Ou URL direta do YouTube Music" FontWeight="SemiBold" />
+                                        <TextBox Margin="0,8,0,0" Text="{Binding SelectedStartupApp.Url, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <Grid Grid.Row="4" Margin="0,0,0,14">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1*" />
+                                        <ColumnDefinition Width="1*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Margin="0,0,12,0">
+                                        <TextBlock Text="Delay em segundos" FontWeight="SemiBold" />
+                                        <TextBox Text="{Binding SelectedStartupApp.DelaySeconds, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="Status" FontWeight="SemiBold" />
+                                        <CheckBox Content="Ativado" IsChecked="{Binding SelectedStartupApp.Enabled}" Margin="0,14,0,0" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <TextBlock Grid.Row="5"
+                                           Text="Dica: executaveis preenchem o nome automaticamente; para Google use a URL de busca e para YouTube Music voce pode escolher busca ou URL direta."
+                                           Foreground="{StaticResource MutedBrush}"
+                                           TextWrapping="Wrap" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="Comandos">
+                    <Grid Margin="0,18,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="0.95*" />
+                            <ColumnDefinition Width="0.95*" />
+                            <ColumnDefinition Width="1.3*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,16,0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Text="Comandos" FontSize="24" FontWeight="Bold" />
+                                <ListBox Grid.Row="1"
+                                         ItemsSource="{Binding Commands}"
+                                         SelectedItem="{Binding SelectedCommand}"
+                                         DisplayMemberPath="DisplayName" />
+                                <WrapPanel Grid.Row="2">
+                                    <Button Content="Novo comando" Command="{Binding AddCommandEditorCommand}" />
+                                    <Button Content="Remover" Command="{Binding RemoveSelectedCommandCommand}" />
+                                    <Button Content="Testar agora" Command="{Binding TestSelectedCommandCommand}" />
+                                </WrapPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Column="1" Style="{StaticResource CardStyle}" Margin="0,0,16,0">
+                            <Grid IsEnabled="{Binding HasSelectedCommand}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Text="Gatilhos e Resposta" FontSize="24" FontWeight="Bold" />
+                                <TextBlock Grid.Row="1" Text="Nome do comando" FontWeight="SemiBold" />
+                                <TextBox Grid.Row="1" Margin="0,28,0,14" Text="{Binding SelectedCommand.Name, UpdateSourceTrigger=PropertyChanged}" />
+                                <CheckBox Grid.Row="2" Content="Comando habilitado" IsChecked="{Binding SelectedCommand.Enabled}" Margin="0,6,0,14" />
+                                <TextBlock Grid.Row="3" Text="Frases de voz (uma por linha ou separadas por virgula)" FontWeight="SemiBold" />
+                                <TextBox Grid.Row="3"
+                                         Margin="0,28,0,14"
+                                         Height="96"
+                                         TextWrapping="Wrap"
+                                         AcceptsReturn="True"
+                                         VerticalScrollBarVisibility="Auto"
+                                         Text="{Binding SelectedCommand.VoiceTriggersText, UpdateSourceTrigger=PropertyChanged}" />
+                                <Grid Grid.Row="4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="0.8*" />
+                                        <ColumnDefinition Width="1.2*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Margin="0,0,12,0">
+                                        <TextBlock Text="Palmas" FontWeight="SemiBold" />
+                                        <TextBox Text="{Binding SelectedCommand.ClapCountText, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="Resposta falada/texto" FontWeight="SemiBold" />
+                                        <TextBox Text="{Binding SelectedCommand.ResponseText, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Text="Acoes do Comando" FontSize="24" FontWeight="Bold" />
+                                <ListBox Grid.Row="1"
+                                         IsEnabled="{Binding HasSelectedCommand}"
+                                         ItemsSource="{Binding SelectedCommand.Actions}"
+                                         SelectedItem="{Binding SelectedAction}"
+                                         DisplayMemberPath="DisplayName" />
+                                <Grid Grid.Row="2" IsEnabled="{Binding HasSelectedAction}">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <ComboBox ItemsSource="{Binding AvailableActionTypes}"
+                                              SelectedItem="{Binding SelectedAction.ActionType}" />
+
+                                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                        <StackPanel>
+                                            <StackPanel Visibility="{Binding SelectedAction.IsOpenAppAction, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <TextBlock Text="Executavel" FontWeight="SemiBold" />
+                                                <TextBox Text="{Binding SelectedAction.Path, UpdateSourceTrigger=PropertyChanged}" />
+                                                <TextBlock Text="Argumentos" FontWeight="SemiBold" />
+                                                <TextBox Text="{Binding SelectedAction.Arguments, UpdateSourceTrigger=PropertyChanged}" />
+                                            </StackPanel>
+
+                                            <StackPanel Visibility="{Binding SelectedAction.IsOpenUrlAction, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <TextBlock Text="URL" FontWeight="SemiBold" />
+                                                <TextBox Text="{Binding SelectedAction.Url, UpdateSourceTrigger=PropertyChanged}" />
+                                            </StackPanel>
+
+                                            <StackPanel Visibility="{Binding SelectedAction.IsYouTubeMusicAction, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <TextBlock Text="Busca ou URL do YouTube Music" FontWeight="SemiBold" />
+                                                <TextBox Text="{Binding SelectedAction.SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                                                <TextBlock Text="URL opcional" FontWeight="SemiBold" />
+                                                <TextBox Text="{Binding SelectedAction.Url, UpdateSourceTrigger=PropertyChanged}" />
+                                            </StackPanel>
+
+                                            <StackPanel Visibility="{Binding SelectedAction.IsHomeAssistantWebhookAction, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <TextBlock Text="Webhook URL" FontWeight="SemiBold" />
+                                                <TextBox Text="{Binding SelectedAction.Url, UpdateSourceTrigger=PropertyChanged}" />
+                                                <TextBlock Text="Payload" FontWeight="SemiBold" />
+                                                <TextBox Height="90"
+                                                         AcceptsReturn="True"
+                                                         TextWrapping="Wrap"
+                                                         VerticalScrollBarVisibility="Auto"
+                                                         Text="{Binding SelectedAction.Message, UpdateSourceTrigger=PropertyChanged}" />
+                                                <TextBlock Text="Content-Type" FontWeight="SemiBold" />
+                                                <TextBox Text="{Binding SelectedAction.ContentType, UpdateSourceTrigger=PropertyChanged}" />
+                                            </StackPanel>
+
+                                            <StackPanel Visibility="{Binding SelectedAction.IsSmartHomeAction, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                <TextBlock Text="Provider" FontWeight="SemiBold" />
+                                                <ComboBox ItemsSource="{Binding AvailableSmartHomeProviders}"
+                                                          SelectedItem="{Binding SelectedAction.SmartHomeProvider}" />
+                                                <TextBlock Text="Domain" FontWeight="SemiBold" />
+                                                <TextBox Text="{Binding SelectedAction.SmartHomeDomain, UpdateSourceTrigger=PropertyChanged}" />
+                                                <TextBlock Text="Service" FontWeight="SemiBold" />
+                                                <TextBox Text="{Binding SelectedAction.SmartHomeService, UpdateSourceTrigger=PropertyChanged}" />
+                                                <TextBlock Text="Entity ID" FontWeight="SemiBold" />
+                                                <TextBox Text="{Binding SelectedAction.SmartHomeEntityId, UpdateSourceTrigger=PropertyChanged}" />
+                                                <TextBlock Text="Dados extras (um por linha: chave=valor)" FontWeight="SemiBold" />
+                                                <TextBox Height="90"
+                                                         AcceptsReturn="True"
+                                                         TextWrapping="Wrap"
+                                                         VerticalScrollBarVisibility="Auto"
+                                                         Text="{Binding SelectedAction.SmartHomeDataText, UpdateSourceTrigger=PropertyChanged}" />
+                                                <TextBlock Text="Webhook URL opcional" FontWeight="SemiBold" />
+                                                <TextBox Text="{Binding SelectedAction.SmartHomeWebhookUrl, UpdateSourceTrigger=PropertyChanged}" />
+                                                <TextBlock Text="Topico MQTT opcional" FontWeight="SemiBold" />
+                                                <TextBox Text="{Binding SelectedAction.SmartHomeTopic, UpdateSourceTrigger=PropertyChanged}" />
+                                                <TextBlock Text="Payload opcional" FontWeight="SemiBold" />
+                                                <TextBox Height="80"
+                                                         AcceptsReturn="True"
+                                                         TextWrapping="Wrap"
+                                                         VerticalScrollBarVisibility="Auto"
+                                                         Text="{Binding SelectedAction.SmartHomePayload, UpdateSourceTrigger=PropertyChanged}" />
+                                                <TextBlock Text="Content-Type" FontWeight="SemiBold" />
+                                                <TextBox Text="{Binding SelectedAction.ContentType, UpdateSourceTrigger=PropertyChanged}" />
+                                                <WrapPanel Margin="0,6,0,14">
+                                                    <CheckBox Content="Exigir confirmacao" IsChecked="{Binding SelectedAction.SmartHomeRequiresConfirmation}" />
+                                                    <CheckBox Content="Liberar operacao sensivel" IsChecked="{Binding SelectedAction.SmartHomeAllowUnsafeOperation}" />
+                                                </WrapPanel>
+                                            </StackPanel>
+
+                                            <TextBlock Text="Delay apos a acao (ms)" FontWeight="SemiBold" />
+                                            <TextBox Text="{Binding SelectedAction.DelayAfterMs, UpdateSourceTrigger=PropertyChanged}" />
+                                        </StackPanel>
+                                    </ScrollViewer>
+
+                                    <WrapPanel Grid.Row="2">
+                                        <Button Content="Nova acao" Command="{Binding AddActionCommand}" />
+                                        <Button Content="Selecionar arquivo" Command="{Binding BrowseSelectedActionPathCommand}" />
+                                        <Button Content="Remover acao" Command="{Binding RemoveSelectedActionCommand}" />
+                                    </WrapPanel>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="Voz e Audio">
+                    <Grid Margin="0,18,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,16,0">
+                            <StackPanel>
+                                <TextBlock Text="Reconhecimento de Voz" FontSize="24" FontWeight="Bold" />
+                                <CheckBox Content="Ativar reconhecimento de voz" IsChecked="{Binding VoiceEnabled}" Margin="0,10,0,12" />
+                                <TextBlock Text="Cultura" FontWeight="SemiBold" />
+                                <TextBox Text="{Binding VoiceRecognitionCulture, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="Wake words" FontWeight="SemiBold" />
+                                <TextBox Height="92"
+                                         AcceptsReturn="True"
+                                         TextWrapping="Wrap"
+                                         VerticalScrollBarVisibility="Auto"
+                                         Text="{Binding VoiceWakePhrasesText, UpdateSourceTrigger=PropertyChanged}" />
+                                <WrapPanel Margin="0,0,0,10">
+                                    <CheckBox Content="Exigir wake word" IsChecked="{Binding VoiceRequireWakePhrase}" />
+                                    <CheckBox Content="Responder por voz" IsChecked="{Binding VoiceResponsesEnabled}" />
+                                </WrapPanel>
+                                <TextBlock Text="Confianca minima" FontWeight="SemiBold" />
+                                <TextBox Text="{Binding VoiceMinimumConfidence, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="Volume da resposta" FontWeight="SemiBold" />
+                                <TextBox Text="{Binding VoiceResponseVolume, UpdateSourceTrigger=PropertyChanged}" />
+                                <WrapPanel Margin="0,14,0,0">
+                                    <Button Content="Testar voz agora" Command="{Binding PreviewVoiceResponseCommand}" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Palmas e Microfone" FontSize="24" FontWeight="Bold" />
+                                <CheckBox Content="Ativar deteccao de palmas" IsChecked="{Binding ClapEnabled}" Margin="0,10,0,12" />
+                                <TextBlock Text="Sensibilidade base" FontWeight="SemiBold" />
+                                <TextBox Text="{Binding ClapSensitivityThreshold, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="Debounce (ms)" FontWeight="SemiBold" />
+                                <TextBox Text="{Binding ClapDebounceMilliseconds, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="Timeout da sequencia (ms)" FontWeight="SemiBold" />
+                                <TextBox Text="{Binding ClapSequenceTimeoutMilliseconds, UpdateSourceTrigger=PropertyChanged}" />
+                                <WrapPanel Margin="0,0,0,10">
+                                    <CheckBox Content="Calibracao automatica" IsChecked="{Binding ClapCalibrationEnabled}" />
+                                    <CheckBox Content="Modo de teste no log" IsChecked="{Binding ClapTestModeEnabled}" />
+                                </WrapPanel>
+                                <TextBlock Text="Duracao da calibracao (s)" FontWeight="SemiBold" />
+                                <TextBox Text="{Binding ClapCalibrationDurationSeconds, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="Multiplicador da calibracao" FontWeight="SemiBold" />
+                                <TextBox Text="{Binding ClapCalibrationMultiplier, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="Smart Home">
+                    <Grid Margin="0,18,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="0.95*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,16,0">
+                            <StackPanel>
+                                <TextBlock Text="Home Assistant" FontSize="24" FontWeight="Bold" />
+                                <CheckBox Content="Ativar Home Assistant REST" IsChecked="{Binding HomeAssistantEnabled}" Margin="0,10,0,12" />
+                                <TextBlock Text="Base URL" FontWeight="SemiBold" />
+                                <TextBox Text="{Binding HomeAssistantBaseUrl, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="Variavel do token" FontWeight="SemiBold" />
+                                <TextBox Text="{Binding HomeAssistantTokenEnvironmentVariable, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="Timeout REST (s)" FontWeight="SemiBold" />
+                                <TextBox Text="{Binding HomeAssistantApiTimeoutSeconds, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="Timeout webhook (s)" FontWeight="SemiBold" />
+                                <TextBox Text="{Binding HomeAssistantWebhookTimeoutSeconds, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1" Style="{StaticResource CardStyle}" Margin="0,0,16,0">
+                            <StackPanel>
+                                <TextBlock Text="MQTT" FontSize="24" FontWeight="Bold" />
+                                <CheckBox Content="Ativar MQTT" IsChecked="{Binding MqttEnabled}" Margin="0,10,0,12" />
+                                <TextBlock Text="Host" FontWeight="SemiBold" />
+                                <TextBox Text="{Binding MqttHost, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="Porta" FontWeight="SemiBold" />
+                                <TextBox Text="{Binding MqttPort, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="Client ID" FontWeight="SemiBold" />
+                                <TextBox Text="{Binding MqttClientId, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="Keep alive (s)" FontWeight="SemiBold" />
+                                <TextBox Text="{Binding MqttKeepAliveSeconds, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="Usuario em variavel de ambiente" FontWeight="SemiBold" />
+                                <TextBox Text="{Binding MqttUsernameEnvironmentVariable, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Text="Senha em variavel de ambiente" FontWeight="SemiBold" />
+                                <TextBox Text="{Binding MqttPasswordEnvironmentVariable, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Bridge e Seguranca" FontSize="24" FontWeight="Bold" />
+                                <TextBlock Text="Provider preferido" FontWeight="SemiBold" Margin="0,10,0,0" />
+                                <ComboBox ItemsSource="{Binding AvailablePreferredBridges}"
+                                          SelectedItem="{Binding PreferredBridge}" />
+                                <CheckBox Content="Liberar operacoes sensiveis sem confirmacao"
+                                          IsChecked="{Binding AllowUnsafeOperationsWithoutConfirmation}" />
+                                <TextBlock Margin="0,18,0,0"
+                                           Text="Use Home Assistant REST como caminho principal. Webhook entra como fallback e MQTT cobre dispositivos ou bridges locais."
+                                           Foreground="{StaticResource MutedBrush}"
+                                           TextWrapping="Wrap" />
+                                <TextBlock Margin="0,14,0,0"
+                                           Text="Preparacao futura para Alexa Smart Home Skill ja existe na arquitetura, mas ainda nao entra no runtime."
+                                           Foreground="{StaticResource MutedBrush}"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </ScrollViewer>
+</Window>

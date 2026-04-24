@@ -1,0 +1,114 @@
+{
+  "agentEnabled": true,
+  "startWithWindows": false,
+  "preferredAutostartMethod": "taskScheduler",
+  "startupApps": [
+    {
+      "name": "Notepad",
+      "type": "openApp",
+      "path": "C:\\Windows\\System32\\notepad.exe",
+      "arguments": "",
+      "enabled": false,
+      "delaySeconds": 5
+    },
+    {
+      "name": "Busca Google",
+      "type": "openUrl",
+      "url": "https://www.google.com/search?q=musica+para+trabalhar",
+      "enabled": false,
+      "delaySeconds": 10
+    },
+    {
+      "name": "YouTube Music Foco",
+      "type": "openYouTubeMusic",
+      "searchText": "playlist foco",
+      "enabled": false,
+      "delaySeconds": 15
+    }
+  ],
+  "commands": [
+    {
+      "name": "modo trabalho",
+      "enabled": true,
+      "triggers": {
+        "voice": [ "modo trabalho", "iniciar trabalho" ],
+        "claps": 2
+      },
+      "responseText": "Modo trabalho ativado.",
+      "actions": [
+        {
+          "type": "openUrl",
+          "url": "https://chat.openai.com"
+        },
+        {
+          "type": "openYouTubeMusic",
+          "searchText": "playlist foco"
+        }
+      ]
+    },
+    {
+      "name": "modo descanso",
+      "enabled": true,
+      "triggers": {
+        "voice": [ "modo descanso", "hora de relaxar" ],
+        "claps": 3
+      },
+      "responseText": "Modo descanso ativado.",
+      "actions": [
+        {
+          "type": "openYouTubeMusic",
+          "searchText": "lofi"
+        }
+      ]
+    }
+  ],
+  "voice": {
+    "enabled": false,
+    "provider": "windowsSpeech",
+    "recognitionCulture": "pt-BR",
+    "wakePhrases": [ "assistente", "computador", "jarvis" ],
+    "requireWakePhrase": true,
+    "minimumConfidence": 0.65,
+    "responsesEnabled": true,
+    "responseVolume": 80
+  },
+  "clapDetection": {
+    "enabled": false,
+    "sensitivityThreshold": 0.22,
+    "debounceMilliseconds": 250,
+    "sequenceTimeoutMilliseconds": 900,
+    "calibrationEnabled": true,
+    "calibrationDurationSeconds": 3,
+    "calibrationMultiplier": 1.8,
+    "testModeEnabled": true
+  },
+  "homeAssistant": {
+    "enabled": false,
+    "baseUrl": "http://homeassistant.local:8123",
+    "tokenEnvironmentVariable": "HOME_ASSISTANT_TOKEN",
+    "apiTimeoutSeconds": 10,
+    "webhookTimeoutSeconds": 10
+  },
+  "mqtt": {
+    "enabled": false,
+    "host": "localhost",
+    "port": 1883,
+    "clientId": "pc-home-agent",
+    "keepAliveSeconds": 30,
+    "usernameEnvironmentVariable": "MQTT_USERNAME",
+    "passwordEnvironmentVariable": "MQTT_PASSWORD"
+  },
+  "smartHomeBridge": {
+    "preferredBridge": "homeAssistant",
+    "allowUnsafeOperationsWithoutConfirmation": false
+  },
+  "logging": {
+    "directory": "logs",
+    "fileName": "agent.log"
+  },
+  "security": {
+    "allowDangerousCommands": false,
+    "allowedPowerShellCommands": [],
+    "allowedBatchFiles": []
+  }
+}
