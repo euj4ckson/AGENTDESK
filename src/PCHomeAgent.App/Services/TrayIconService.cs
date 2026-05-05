@@ -1,4 +1,5 @@
 using System.Drawing;
+using System.IO;
 using System.Windows.Forms;
 
 namespace PCHomeAgent.App.Services;
@@ -32,7 +33,7 @@ public sealed class TrayIconService : IDisposable
 
         _notifyIcon = new NotifyIcon
         {
-            Icon = SystemIcons.Application,
+            Icon = LoadTrayIcon(),
             Text = "PC Home Agent",
             Visible = true,
             ContextMenuStrip = menu
@@ -51,5 +52,17 @@ public sealed class TrayIconService : IDisposable
         _notifyIcon.Visible = false;
         _notifyIcon.Dispose();
         _notifyIcon = null;
+    }
+
+    private static Icon LoadTrayIcon()
+    {
+        var iconPath = AppIconLocator.GetIconPath();
+
+        if (File.Exists(iconPath))
+        {
+            return new Icon(iconPath);
+        }
+
+        return SystemIcons.Application;
     }
 }

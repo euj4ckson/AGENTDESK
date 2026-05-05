@@ -252,6 +252,7 @@ public sealed class MainWindowViewModel : ViewModelBase
             if (SetProperty(ref _agentEnabled, value))
             {
                 OnPropertyChanged(nameof(AgentStatus));
+                UpdateRuntimeStatus();
             }
         }
     }
@@ -271,7 +272,13 @@ public sealed class MainWindowViewModel : ViewModelBase
     public bool VoiceEnabled
     {
         get => _voiceEnabled;
-        set => SetProperty(ref _voiceEnabled, value);
+        set
+        {
+            if (SetProperty(ref _voiceEnabled, value))
+            {
+                UpdateRuntimeStatus();
+            }
+        }
     }
 
     public string VoiceRecognitionCulture
@@ -313,7 +320,13 @@ public sealed class MainWindowViewModel : ViewModelBase
     public bool ClapEnabled
     {
         get => _clapEnabled;
-        set => SetProperty(ref _clapEnabled, value);
+        set
+        {
+            if (SetProperty(ref _clapEnabled, value))
+            {
+                UpdateRuntimeStatus();
+            }
+        }
     }
 
     public double ClapSensitivityThreshold
@@ -793,10 +806,23 @@ public sealed class MainWindowViewModel : ViewModelBase
     private void UpdateRuntimeStatus()
     {
         var snapshot = _inputCoordinator.GetSnapshot();
+        var voiceActivationPending = VoiceEnabled && !_settings.Voice.Enabled;
+        var voiceDeactivationPending = !VoiceEnabled && _settings.Voice.Enabled;
 
-        VoiceStatus = VoiceEnabled
-            ? snapshot.Voice.StatusMessage
-            : "Desativado.";
+        if (voiceActivationPending)
+        {
+            VoiceStatus = "Ativacao pendente. Salve para aplicar.";
+        }
+        else if (voiceDeactivationPending)
+        {
+            VoiceStatus = "Desativacao pendente. Salve para aplicar.";
+        }
+        else
+        {
+            VoiceStatus = VoiceEnabled
+                ? snapshot.Voice.StatusMessage
+                : "Desativado.";
+        }
 
         if (!AgentEnabled || (!VoiceEnabled && !ClapEnabled))
         {

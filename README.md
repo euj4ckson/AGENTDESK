@@ -100,6 +100,18 @@ dotnet build
 dotnet run --project src/PCHomeAgent.App
 ```
 
+Se o build falhar porque `PCHomeAgent.App` esta aberto e bloqueando os DLLs em `bin\Debug`, use:
+
+```powershell
+.\scripts\rebuild-app.ps1
+```
+
+Para compilar e abrir o app de novo em seguida:
+
+```powershell
+.\scripts\rebuild-app.ps1 -Run
+```
+
 Para iniciar minimizado e executar apps de startup:
 
 ```powershell

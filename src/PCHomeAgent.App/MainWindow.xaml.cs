@@ -1,5 +1,8 @@
 using System.ComponentModel;
+using System.IO;
 using System.Windows;
+using System.Windows.Media.Imaging;
+using PCHomeAgent.App.Services;
 
 namespace PCHomeAgent.App;
 
@@ -10,6 +13,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        ApplyWindowIcon();
     }
 
     public void ShowFromTray()
@@ -57,5 +61,17 @@ public partial class MainWindow : Window
         ShowInTaskbar = false;
         Hide();
         WindowState = WindowState.Normal;
+    }
+
+    private void ApplyWindowIcon()
+    {
+        var iconPath = AppIconLocator.GetIconPath();
+
+        if (!File.Exists(iconPath))
+        {
+            return;
+        }
+
+        Icon = BitmapFrame.Create(new Uri(iconPath));
     }
 }
